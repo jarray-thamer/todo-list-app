@@ -2,6 +2,7 @@ import express from "express";
 import dotenv from "dotenv";
 import cors from "cors";
 import todoListRouter from "./routes/todoListRoutes.js";
+import { connectDB } from "./utils/connectDB.js";
 
 dotenv.config();
 
@@ -11,6 +12,11 @@ app.use(express.json());
 
 app.use("/todo-lists", todoListRouter);
 
-app.listen(process.env.PORT, () => {
-  console.log(`Server is running on port ${process.env.PORT}`);
+connectDB().then(() => {
+  app.listen(process.env.PORT, () =>
+    console.log(
+      "Server Open & Connected To Database on PORT: ",
+      process.env.PORT,
+    ),
+  );
 });
